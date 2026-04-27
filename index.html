@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Venue — Book Your Event</title>
+    <meta name="description" content="Book premium events with ease. From weddings to corporate galas, our seamless booking flow finds the perfect hall and services for you.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#a67508', light: '#fff4d6', dark: '#7f5906', muted: '#e6b820' },
+                        surface: { DEFAULT: '#ffffff', subtle: '#f8fafc', elevated: '#ffffff' },
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'] },
+                    boxShadow: {
+                        'glow': '0 0 0 1px rgba(166, 117, 8, 0.08), 0 4px 24px -4px rgba(15, 23, 42, 0.08)',
+                        'glow-lg': '0 0 0 1px rgba(166, 117, 8, 0.07), 0 24px 48px -12px rgba(15, 23, 42, 0.12)',
+                        'inner-soft': 'inset 0 1px 0 rgba(255,255,255,0.85)',
+                    },
+                    animation: { 'fade-in': 'fadeIn 0.35s ease-out' },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0', transform: 'translateY(6px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="booking-app min-h-screen text-slate-800 antialiased">
+
+    <div class="booking-bg" aria-hidden="true"></div>
+
+    <main id="booking-main" class="hidden relative z-10 mx-auto w-full max-w-5xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
+
+        <div id="booking-live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="booking-card-shell mx-auto w-full max-w-5xl">
+            <section class="mb-6 text-center sm:mb-8">
+                <h2 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">Book Venue</h2>
+                <p class="mx-auto mt-1 max-w-2xl text-sm leading-relaxed text-slate-200">
+                    Tell us your event details, pick a hall, and submit your request in minutes.
+                </p>
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    <a href="user/bookings.php" class="rounded-lg border border-white/35 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/10">My Bookings</a>
+                    <a href="user/login.php?next=%2Fevent-booking%2Findex.html" class="rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white transition hover:bg-primary-dark">Login</a>
+                </div>
+            </section>
+            <div class="booking-card-inner overflow-hidden rounded-[1.35rem] border border-slate-200/90 bg-white shadow-glow-lg sm:rounded-3xl">
+
+                <!-- Step header -->
+                <div id="booking-step-header" class="border-b border-slate-100 bg-gradient-to-b from-slate-50/90 to-white px-5 py-8 sm:px-10 sm:py-10">
+                    <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+                        <div class="min-w-0 flex-1">
+                            <div class="mb-3 flex flex-wrap items-center gap-2">
+                                <span id="step-badge" class="inline-flex items-center rounded-full bg-primary-light px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-primary">Step 1 of 7</span>
+                                <span class="hidden text-[11px] font-semibold uppercase tracking-wider text-slate-400 sm:inline">Booking wizard</span>
+                            </div>
+                            <h1 id="step-title" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-[1.75rem] lg:leading-tight">What are you celebrating?</h1>
+                            <p id="step-subtitle" class="mt-2 max-w-xl text-sm leading-relaxed text-slate-500">Choose an event category to get started</p>
+                        </div>
+                        <div id="step-dots" class="hidden shrink-0 items-center gap-1.5 pt-1 md:flex" role="list" aria-label="Progress"></div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="mb-2 flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            <span>Progress</span>
+                            <span id="progress-pct" aria-hidden="true">12%</span>
+                        </div>
+                        <div class="h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" id="progress-track">
+                            <div id="progress-bar" class="progress-bar-fill h-full rounded-full bg-gradient-to-r from-primary to-[#e6b820] transition-all duration-700 ease-out" style="width: 12.5%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Steps -->
+                <div id="booking-container" class="min-h-[min(420px,70vh)] px-5 py-8 sm:px-10 sm:py-10" role="region" aria-labelledby="step-title">
+
+                    <div id="step-1" class="step-content active">
+                        <div class="mb-6 rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-4 sm:px-5">
+                            <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">Select one category to continue</p>
+                            <p class="mt-1 text-sm text-slate-500">Choose the event type that best matches your occasion. We will tailor hall suggestions based on this selection.</p>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" id="category-grid"></div>
+                    </div>
+
+                    <div id="step-2" class="step-content">
+                        <div class="mx-auto max-w-3xl">
+                            <div class="grid gap-5 sm:grid-cols-2 lg:gap-6">
+                                <div class="booking-field-group">
+                                    <label class="booking-label" for="event-start-date">
+                                        <span class="booking-label-icon text-primary" aria-hidden="true"><i class="fa-regular fa-calendar"></i></span>
+                                        Event date
+                                    </label>
+                                    <input type="date" id="event-start-date" class="booking-input" autocomplete="off">
+                                </div>
+                                <div class="booking-field-group">
+                                    <span class="booking-label">
+                                        <span class="booking-label-icon text-primary" aria-hidden="true"><i class="fa-regular fa-clock"></i></span>
+                                        Event shift
+                                    </span>
+                                    <div id="shift-grid" class="grid grid-cols-2 gap-2"></div>
+                                </div>
+                            </div>
+                            <p class="mt-6 text-center text-xs text-slate-400 sm:text-left"><i class="fa-solid fa-circle-info mr-1 text-primary/70" aria-hidden="true"></i> Single-day bookings only.</p>
+                        </div>
+                    </div>
+
+                    <div id="step-3" class="step-content">
+                        <div class="mx-auto max-w-md text-center">
+                            <div class="guest-hero-icon mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-primary-light to-white text-primary shadow-inner-soft ring-1 ring-primary/10">
+                                <i class="fa-solid fa-users text-4xl" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900">Guest count</h3>
+                            <p class="mt-2 text-sm text-slate-500">We use this to shortlist halls that fit your party size.</p>
+                            <div class="mt-8 flex items-center justify-center gap-3 sm:gap-4">
+                                <button type="button" id="guest-dec" class="guest-step-btn" aria-label="Decrease guest count by ten">−</button>
+                                <input type="number" id="guest-count" value="50" min="1" class="guest-count-input" inputmode="numeric" aria-label="Number of guests">
+                                <button type="button" id="guest-inc" class="guest-step-btn" aria-label="Increase guest count by ten">+</button>
+                            </div>
+                            <div class="mt-8 flex flex-wrap justify-center gap-2">
+                                <button type="button" class="guest-preset" data-val="30">30</button>
+                                <button type="button" class="guest-preset" data-val="50">50</button>
+                                <button type="button" class="guest-preset" data-val="100">100</button>
+                                <button type="button" class="guest-preset" data-val="150">150</button>
+                                <button type="button" class="guest-preset" data-val="250">250+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="step-4" class="step-content">
+                        <p class="mb-6 text-center text-xs font-semibold uppercase tracking-widest text-slate-400 sm:text-left">Available for your category</p>
+                        <div class="grid gap-5 md:grid-cols-2 md:gap-6" id="venue-grid"></div>
+                    </div>
+
+                    <div id="step-5" class="step-content">
+                        <div class="step5-hero mb-6 rounded-2xl border border-slate-100 bg-slate-50/80 p-4 sm:p-5">
+                            <h3 class="text-base font-extrabold text-slate-900">Customize your event experience</h3>
+                            <p class="mt-1 text-sm text-slate-500">Select a service category and toggle add-ons you want included. Your estimated total updates automatically.</p>
+                        </div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">Service categories</p>
+                        <div class="addon-category-grid mt-4" id="addon-cat-grid"></div>
+                        <div id="addon-accordion" class="addon-accordion open mt-6">
+                            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 px-1 sm:px-2">
+                                <h4 id="active-cat-name" class="text-base font-extrabold text-slate-900">Add-ons</h4>
+                                <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Toggle to include</span>
+                            </div>
+                            <div class="addon-options-container" id="addon-options-list"></div>
+                        </div>
+                    </div>
+
+                    <div id="step-6" class="step-content">
+                        <div class="mx-auto max-w-2xl">
+                            <div class="summary-card overflow-hidden rounded-2xl border border-slate-200/90 shadow-glow">
+                                <div class="summary-card-head relative overflow-hidden px-6 py-7 text-white">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary to-[#e6b820]"></div>
+                                    <div class="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10 blur-2xl"></div>
+                                    <div class="relative flex items-center gap-4">
+                                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
+                                            <i class="fa-solid fa-receipt text-lg" aria-hidden="true"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-lg font-extrabold">Booking summary</h3>
+                                            <p class="text-sm text-white/75">Review before submitting your request</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-6 sm:p-8">
+                                    <table class="w-full text-sm">
+                                        <tbody id="summary-table"></tbody>
+                                        <tfoot>
+                                            <tr class="border-t-2 border-slate-100">
+                                                <td class="pb-2 pt-6 text-base font-extrabold text-slate-900">Estimated total</td>
+                                                <td class="pb-2 pt-6 text-right text-xl font-extrabold text-primary" id="final-total">RS 0.00</td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                            <p class="mt-5 flex items-center justify-center gap-2 text-center text-xs text-slate-500">
+                                <i class="fa-solid fa-lock text-primary" aria-hidden="true"></i>
+                                <span>Secure booking request — no card required at this step.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="step-7" class="step-content">
+                        <div class="mx-auto max-w-lg py-6 text-center sm:py-10">
+                            <div class="confirmation-checkmark mx-auto mb-8 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-emerald-500 shadow-glow">
+                                <i class="fa-solid fa-check text-4xl" aria-hidden="true"></i>
+                            </div>
+                            <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">Booking request received</h2>
+                            <p class="mt-3 text-slate-600">
+                                Your <span id="confirmed-category" class="font-bold text-slate-900"></span> inquiry is in our queue.
+                            </p>
+                            <p class="mt-2 text-sm text-slate-500">A coordinator will reach out within <strong class="text-slate-700">24 hours</strong> to confirm details and availability.</p>
+                            <div class="mt-10 rounded-2xl border border-slate-100 bg-slate-50/90 p-5 text-left text-sm text-slate-600">
+                                <p class="text-xs font-extrabold uppercase tracking-widest text-slate-400">What happens next</p>
+                                <ul class="mt-3 space-y-2">
+                                    <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-500 mt-0.5 shrink-0" aria-hidden="true"></i> We review your dates, hall, and add-ons.</li>
+                                    <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-500 mt-0.5 shrink-0" aria-hidden="true"></i> You receive a confirmation or alternatives by email or phone.</li>
+                                    <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-500 mt-0.5 shrink-0" aria-hidden="true"></i> Final pricing and contract steps happen after you approve.</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="location.reload()" class="btn-primary mt-10 inline-flex items-center gap-2 px-8 py-3.5">
+                                <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i> Start another booking
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Nav -->
+                <div id="nav-btns" class="sticky bottom-0 z-20 border-t border-slate-100 bg-white/95 px-4 py-3 backdrop-blur-md supports-[padding:max(0px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-10 sm:py-5">
+                    <div class="flex w-full flex-col gap-3 sm:relative sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <button type="button" id="prev-btn" class="btn-ghost order-2 flex min-w-[96px] items-center justify-center gap-2 opacity-0 pointer-events-none sm:order-1">
+                        <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Back
+                    </button>
+                    <div id="live-price-indicator" class="hidden order-1 min-w-0 flex-1 flex-col items-center rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2 sm:order-2 sm:absolute sm:left-1/2 sm:top-1/2 sm:min-w-[170px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:border-0 sm:bg-transparent sm:p-0">
+                        <span class="text-[9px] font-extrabold uppercase tracking-widest text-slate-400">Estimated total</span>
+                        <span id="nav-live-total" class="text-lg font-extrabold leading-none text-primary transition-transform duration-200">RS 0.00</span>
+                    </div>
+                    <button type="button" id="next-btn" class="btn-primary order-3 ml-auto flex shrink-0 items-center justify-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5">
+                        Continue <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="mt-8 text-center text-xs text-slate-500">
+            © 2026 Book Venue · <a href="#" class="font-medium text-primary underline-offset-2 hover:underline">Privacy</a>
+        </p>
+    </main>
+
+    <div id="venue-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-slate-200/80 bg-white shadow-glow-lg ring-1 ring-slate-900/5 slide-up">
+            <button type="button" id="close-venue-modal" class="sticky top-4 z-20 float-right mr-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-slate-500 shadow-sm backdrop-blur transition hover:bg-slate-50 hover:text-slate-800">
+                <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
+            </button>
+            <div id="venue-modal-content" class="clear-both w-full min-w-0"></div>
+        </div>
+    </div>
+
+    <div id="addon-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-glow-lg ring-1 ring-slate-900/5 slide-up">
+            <button type="button" id="close-modal" class="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200 hover:text-slate-800">
+                <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <div id="lightbox-overlay" class="lightbox-overlay fixed inset-0 z-[200] hidden flex-col" role="dialog" aria-modal="true" aria-label="Photo gallery">
+        <button type="button" id="lightbox-backdrop" class="absolute inset-0 border-0 bg-black/95 backdrop-blur-md cursor-zoom-out" aria-label="Close gallery"></button>
+        <button type="button" id="lightbox-close" class="absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white shadow-lg transition hover:bg-white/25 sm:right-5 sm:top-5" aria-label="Close">
+            <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav-btn absolute left-1 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white shadow-lg transition hover:bg-white/25 sm:left-4" style="display:none" aria-label="Previous photo">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="lightbox-next" class="lightbox-nav-btn absolute right-1 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white shadow-lg transition hover:bg-white/25 sm:right-4" style="display:none" aria-label="Next photo">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+        <div class="relative z-20 flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-3 pb-6 pt-14 sm:px-6 sm:pb-8 sm:pt-16">
+            <img id="lightbox-image" src="" alt="" class="lightbox-image max-h-[min(88dvh,92vh)] max-w-full w-auto select-none object-contain shadow-2xl" width="1920" height="1080">
+            <p id="lightbox-counter" class="text-center text-sm font-semibold tabular-nums text-white/90 drop-shadow-md"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
